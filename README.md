@@ -4,8 +4,10 @@ Find out whether **WebRTC exposes an IP address that websites can't already see*
 alarms most "WebRTC leak tests" raise.
 
 One dependency-free file. `gather()` runs in the browser; the parsing and the verdict are pure functions
-that also run in Node, which is how they're tested. It powers the WebRTC part of the
-[VPN Leak Test on ExamineIP](https://tools.examineip.com/vpn-leak-test/).
+that also run in Node, which is how they're tested. The
+[VPN Leak Test on ExamineIP](https://tools.examineip.com/vpn-leak-test/) runs its own version of this check and, when
+you're on a VPN, also looks up which network each extra address belongs to, so another VPN or datacentre address isn't
+reported as a leak.
 
 ```js
 // You supply the address websites see over HTTP — from any "what is my IP" endpoint.
